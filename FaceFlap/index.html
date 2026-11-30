@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>FaceFlap: Upload, Tap, Fly!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="game" aria-label="FaceFlap game area"></canvas>
+
+  <button id="changeBtn" type="button">CHANGE PIC</button>
+
+  <!-- START / UPLOAD SCREEN -->
+  <div class="overlay show" id="menuOverlay">
+    <div class="panel">
+      <h1>FaceFlap</h1>
+      <p class="tagline">UPLOAD A PIC. IT BECOMES THE HERO!</p>
+      <img id="preview" class="preview" alt="Your character preview">
+      <p class="msg" id="uploadMsg">Using the default bird.</p>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <button id="uploadBtn" class="secondary" type="button">UPLOAD PIC!</button>
+      <button id="resetImgBtn" class="secondary" type="button">DEFAULT BIRD</button>
+      <br>
+      <button id="startBtn" class="big" type="button">START!</button>
+      <p class="best-line">Best score: <b id="menuBest">0</b></p>
+      <p class="help">
+        Tap, click, or press <b>Space</b> to flap.<br>
+        Press <b>P</b> to pause. Pass pipes (+1) and grab coins (+5).
+      </p>
+    </div>
+  </div>
+
+  <!-- PAUSE SCREEN -->
+  <div class="overlay" id="pauseOverlay">
+    <div class="panel">
+      <h2>PAUSED!</h2>
+      <button id="resumeBtn" class="big" type="button">RESUME!</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div class="overlay" id="overOverlay">
+    <div class="panel">
+      <h2>GAME OVER!</h2>
+      <p class="score-big" id="finalScore">0</p>
+      <p class="medal" id="medalText"></p>
+      <span class="new-best" id="newBest">NEW BEST!</span>
+      <p class="best-line">Best score: <b id="overBest">0</b></p>
+      <button id="againBtn" class="big" type="button">AGAIN!</button>
+      <button id="menuBtn" class="secondary" type="button">CHANGE PIC</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
